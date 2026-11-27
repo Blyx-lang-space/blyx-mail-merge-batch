@@ -2,7 +2,9 @@
 
 Track unsent records through merge, exclusion and validated spooling of an output batch.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Hyacinth macaw.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- records 4 skip 1 rendered 3 seal 0 pass 0
 ## Try the published project
 
 ```sh
-nest demo mail_merge_batch@0.1.1
+nest demo mail_merge_batch@0.1.2
 blyxc native-run mail_merge_batch-demo/main.blyx
 ```
 
-Install with `nest add mail_merge_batch@0.1.1` and import `vendor::mail_merge_batch::mail_merge_batch`.
+Install with `nest add mail_merge_batch@0.1.2` and import `vendor::mail_merge_batch::mail_merge_batch`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

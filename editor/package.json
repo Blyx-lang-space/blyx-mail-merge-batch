@@ -2,7 +2,7 @@
   "name": "blyx-mail-merge-batch",
   "displayName": "Mail Merge Batch for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track unsent records through merge, exclusion and validated spooling of an output batch.",
   "license": "MIT",
   "engines": {
