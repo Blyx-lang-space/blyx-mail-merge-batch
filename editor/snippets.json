@@ -1,0 +1,27 @@
+{
+  "mail_merge_batch_start": {
+    "prefix": "mail_merge_batch_start",
+    "body": "mail_merge_batch_start()",
+    "description": "Mail Merge Batch \u00b7 Track unsent records through merge, exclusion and validated spooling of an output batch."
+  },
+  "mail_merge_batch_step": {
+    "prefix": "mail_merge_batch_step",
+    "body": "mail_merge_batch_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Mail Merge Batch \u00b7 Track unsent records through merge, exclusion and validated spooling of an output batch."
+  },
+  "mail_merge_batch_command": {
+    "prefix": "mail_merge_batch_command",
+    "body": "mail_merge_batch_command(${1:snapshot})",
+    "description": "Mail Merge Batch \u00b7 Track unsent records through merge, exclusion and validated spooling of an output batch."
+  },
+  "mail_merge_batch_replay": {
+    "prefix": "mail_merge_batch_replay",
+    "body": "mail_merge_batch_replay(${1:events}, ${2:values})",
+    "description": "Mail Merge Batch \u00b7 Track unsent records through merge, exclusion and validated spooling of an output batch."
+  },
+  "Import mail_merge_batch": {
+    "prefix": "use_mail_merge_batch",
+    "body": "use vendor::mail_merge_batch::mail_merge_batch;",
+    "description": "Import the installed Mail Merge Batch module"
+  }
+}

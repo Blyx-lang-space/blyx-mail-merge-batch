@@ -1,0 +1,5 @@
+load_template
+exclude_records
+spool_records
+validate_spool
+deliver_batch

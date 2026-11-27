@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::mail_merge_batch::mail_merge_batch;
+
+fn main() {
+    let mut state = mail_merge_batch_start();
+    state = mail_merge_batch_step(state, "records", 4.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "skip", 1.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "rendered", 3.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "seal", 0.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "pass", 0.0);
+    println!(mail_merge_batch_command(state));
+    println!(len(mail_merge_batch_step([], "bad", 0.0)));
+    println!(mail_merge_batch_command(mail_merge_batch_step(mail_merge_batch_start(), "unrecognized", 0.0)));
+    println!(len(mail_merge_batch_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "records");
+    events = args_push(events, "skip");
+    events = args_push(events, "rendered");
+    events = args_push(events, "seal");
+    events = args_push(events, "pass");
+    println!(mail_merge_batch_command(mail_merge_batch_replay(events, [4, 1, 3, 0, 0])));
+    let branch_0 = mail_merge_batch_step([0, 0, 0], "records", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && mail_merge_batch_command(branch_0) == "load_template");
+    let branch_1 = mail_merge_batch_step([1, 1, 0], "skip", 1.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && mail_merge_batch_command(branch_1) == "exclude_records");
+    let branch_2 = mail_merge_batch_step([1, 1, 0], "rendered", 1.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && mail_merge_batch_command(branch_2) == "spool_records");
+    let branch_3 = mail_merge_batch_step([1, 0, 0], "seal", 0.0);
+    println!(at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && mail_merge_batch_command(branch_3) == "validate_spool");
+    let branch_4 = mail_merge_batch_step([2, 0, 0], "pass", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && mail_merge_batch_command(branch_4) == "deliver_batch");
+    let branch_5 = mail_merge_batch_step([2, 0, 0], "fail", 0.0);
+    println!(at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && mail_merge_batch_command(branch_5) == "hold_spool");
+}

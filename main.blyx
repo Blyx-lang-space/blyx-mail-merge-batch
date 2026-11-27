@@ -1,0 +1,39 @@
+use std::cli;
+use std::text;
+use vendor::mail_merge_batch::mail_merge_batch;
+
+fn main() {
+    let arguments = cli_args();
+    if args_len(arguments) > 0 {
+        if args_len(arguments) % 2 != 0 {
+            stderr_line("Expected event and value pairs");
+            process_exit(2);
+        }
+        let mut live = mail_merge_batch_start();
+        let mut i = 0;
+        while i < args_len(arguments) {
+            let input = args_at(arguments, i + 1);
+            if !text_is_number(input) {
+                stderr_line("Expected a whole numeric event value");
+                process_exit(2);
+            }
+            live = mail_merge_batch_step(live, args_at(arguments, i), text_number(input));
+            let command = mail_merge_batch_command(live);
+            println!(command);
+            if command == "reject" { process_exit(1); }
+            i += 2;
+        }
+        return;
+    }
+    let mut state = mail_merge_batch_start();
+    state = mail_merge_batch_step(state, "records", 4.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "skip", 1.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "rendered", 3.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "seal", 0.0);
+    println!(mail_merge_batch_command(state));
+    state = mail_merge_batch_step(state, "pass", 0.0);
+    println!(mail_merge_batch_command(state));
+}

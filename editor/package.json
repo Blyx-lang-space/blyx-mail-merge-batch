@@ -1,0 +1,28 @@
+{
+  "name": "blyx-mail-merge-batch",
+  "displayName": "Mail Merge Batch for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Track unsent records through merge, exclusion and validated spooling of an output batch.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/mail_merge_batch.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-mail-merge-batch.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
