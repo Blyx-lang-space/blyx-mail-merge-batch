@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use mail_merge_batch;
+
+pub fn mail_merge_batch_verify_install() -> i64 {
+    let mut state = mail_merge_batch_start();
+    state = mail_merge_batch_step(state, "records", 4.0);
+    if (mail_merge_batch_command(state)) != "load_template" { return 1; }
+    state = mail_merge_batch_step(state, "skip", 1.0);
+    if (mail_merge_batch_command(state)) != "exclude_records" { return 2; }
+    state = mail_merge_batch_step(state, "rendered", 3.0);
+    if (mail_merge_batch_command(state)) != "spool_records" { return 3; }
+    state = mail_merge_batch_step(state, "seal", 0.0);
+    if (mail_merge_batch_command(state)) != "validate_spool" { return 4; }
+    state = mail_merge_batch_step(state, "pass", 0.0);
+    if (mail_merge_batch_command(state)) != "deliver_batch" { return 5; }
+    if (len(mail_merge_batch_step([], "bad", 0.0))) != 0 { return 6; }
+    if (mail_merge_batch_command(mail_merge_batch_step(mail_merge_batch_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(mail_merge_batch_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "records");
+    events = args_push(events, "skip");
+    events = args_push(events, "rendered");
+    events = args_push(events, "seal");
+    events = args_push(events, "pass");
+    if (mail_merge_batch_command(mail_merge_batch_replay(events, [4, 1, 3, 0, 0]))) != "deliver_batch" { return 9; }
+    let branch_0 = mail_merge_batch_step([0, 0, 0], "records", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && mail_merge_batch_command(branch_0) == "load_template") != true { return 10; }
+    let branch_1 = mail_merge_batch_step([1, 1, 0], "skip", 1.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && mail_merge_batch_command(branch_1) == "exclude_records") != true { return 11; }
+    let branch_2 = mail_merge_batch_step([1, 1, 0], "rendered", 1.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && mail_merge_batch_command(branch_2) == "spool_records") != true { return 12; }
+    let branch_3 = mail_merge_batch_step([1, 0, 0], "seal", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && mail_merge_batch_command(branch_3) == "validate_spool") != true { return 13; }
+    let branch_4 = mail_merge_batch_step([2, 0, 0], "pass", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && mail_merge_batch_command(branch_4) == "deliver_batch") != true { return 14; }
+    let branch_5 = mail_merge_batch_step([2, 0, 0], "fail", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && mail_merge_batch_command(branch_5) == "hold_spool") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn mail_merge_batch_check_name(code: i64) -> str {
+    if code == 1 { return "records 4.0: load_template"; }
+    if code == 2 { return "skip 1.0: exclude_records"; }
+    if code == 3 { return "rendered 3.0: spool_records"; }
+    if code == 4 { return "seal 0.0: validate_spool"; }
+    if code == 5 { return "pass 0.0: deliver_batch"; }
+    if code == 6 { return "len(mail_merge_batch_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "mail_merge_batch_command(mail_merge_batch_step(mail_merge_batch_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(mail_merge_batch_replay(args_new(), [1]))"; }
+    if code == 9 { return "mail_merge_batch_command(mail_merge_batch_replay(events, [4, 1, 3, 0, 0]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && mail_merge_batch_command(branch_0) == \"load_template\""; }
+    if code == 11 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 0.0 && mail_merge_batch_command(branch_1) == \"exclude_records\""; }
+    if code == 12 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 0.0 && mail_merge_batch_command(branch_2) == \"spool_records\""; }
+    if code == 13 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && mail_merge_batch_command(branch_3) == \"validate_spool\""; }
+    if code == 14 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && mail_merge_batch_command(branch_4) == \"deliver_batch\""; }
+    if code == 15 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && mail_merge_batch_command(branch_5) == \"hold_spool\""; }
+    ""
+}
