@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use mail_merge_batch;
+
+fn main() {
+    let initial = mail_merge_batch_cursor();
+    let first = mail_merge_batch_replay_window(initial, 0, args_push(args_new(), "records"), [4.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_new(), "records"), "skip"), "rendered"), "seal"), "pass");
+    let values = [4.0, 1.0, 3.0, 0.0, 0.0];
+    let finished = mail_merge_batch_replay_window(first, 0, remaining, values);
+    let repeated = mail_merge_batch_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(mail_merge_batch_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
